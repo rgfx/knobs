@@ -27,8 +27,8 @@ pub fn draw(f: &mut Frame, app: &App, area: Rect) {
         ])
         .split(area);
 
-    draw_gauge(f, rows[0], "vm.swappiness", m.swappiness, 0, 100,
-        "How willing the kernel is to swap memory to disk. Lower = keep more in RAM. Desktop: 10, Server: 60");
+    draw_gauge(f, rows[0], "vm.swappiness", m.swappiness, 0, 200,
+        "How willing the kernel is to swap memory to disk. Lower = keep more in RAM. Desktop: 10, Server: 60. Max 200 on kernel 5.8+");
 
     draw_gauge(f, rows[1], "vm.vfs_cache_pressure", m.vfs_cache_pressure, 0, 500,
         "How aggressively to reclaim filesystem metadata cache. Lower = keep more cached. Desktop with RAM: 50");
